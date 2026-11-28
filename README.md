@@ -1,4 +1,4 @@
-# Eaglercraft 26.2 VBV Client
+# Eaglercraft 26.2 Horizon Client
 
 A heavily modified, browser-based Eaglercraft 26.2 client featuring native Java client modifications, an expanded UI, custom storage management, resource-pack integration, and ViaBackportVisuals (VBV).
 
