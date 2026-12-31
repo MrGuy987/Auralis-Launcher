@@ -1,19 +1,15 @@
-# Eaglercraft 26.2 VBV Client
+# Eaglercraft 26.4.1 Auralis Client
 
-A heavily modified, browser-based Eaglercraft 26.2 client featuring native Java client modifications, an expanded UI, custom storage management, resource-pack integration, and ViaBackportVisuals (VBV).
+A heavily modified, browser-based Eaglercraft 26.4.1 client featuring native Java client modifications, an expanded UI, custom storage management, resource-pack integration, and ViaBackportVisuals (VBV).
 
-Built using the Eaglercraft 26.2 u2 workspace and compiled into a standalone HTML client using GitHub Actions.
-
-**Repository:** [melonman106/Eagler-26.2-Client](https://github.com/melonman106/Eagler-26.2-Client)
-
----
+Built using the Eaglercraft 26.4.1 u2 workspace and compiled into a standalone HTML client using GitHub Actions.
 
 ## Main Menu
 <img width="1365" height="767" alt="MainMenu" src="https://github.com/user-attachments/assets/2ac051aa-24b9-4352-9fa7-1d98ca26037d" />
 
 ## Overview
 
-This project aims to bring a more complete modded Minecraft experience to Eaglercraft 26.2.
+This project aims to bring a more complete modded Minecraft experience to Eaglercraft 26.4.1.
 
 Instead of relying on browser-side JavaScript mod loaders or converted Fabric mods, the client implements its modifications directly in Java before compiling the game into WebAssembly using TeaVM.
 
@@ -60,7 +56,7 @@ Switch both features on or off under **Mods > OptiFine > Emissive Textures** and
 
 ### Clouds
 
-The client draws the stock 26.2 cloud pass again, including **Clouds: Fast/Fancy** and the cloud render distance. WebGL2 has no texture buffers, so the engine's cloud-cell list is uploaded to an `R8_SINT` 2D texture instead of the desktop texel buffer, and the shader translator rewrites the stock `rendertype_clouds.vsh` `isamplerBuffer` fetch to sample it. The desktop build keeps the real texel buffer.
+The client draws the stock 26.4.1 cloud pass again, including **Clouds: Fast/Fancy** and the cloud render distance. WebGL2 has no texture buffers, so the engine's cloud-cell list is uploaded to an `R8_SINT` 2D texture instead of the desktop texel buffer, and the shader translator rewrites the stock `rendertype_clouds.vsh` `isamplerBuffer` fetch to sample it. The desktop build keeps the real texel buffer.
 
 Resource packs still control the look: `assets/minecraft/textures/environment/clouds.png` is read from the selected packs on every resource reload, and a pack's `shaders/core/rendertype_clouds.vsh` / `.fsh` override is compiled normally; the translator only rewrites the buffer-sampler declaration and its integer fetches. Neighbour flags wrap on the texture width, so non-square cloud textures are handled correctly too. A pack that overrides the cloud shader should keep the stock `isamplerBuffer CloudFaces` form; the setup kit's temporary `isampler2D` stub (a three-argument `texelFetch` that only reads row 0) is not a supported pack format. The experimental WebGPU backend (`?webgpu`) still has no cloud pass. The shader rewrite is covered by plain-JVM tests (`VBV/test/run-cloud-web-tests.sh`), and the real translator integration by `VBV/test/run-cloud-translator-tests.sh` (run after injection, as workflow 02 does). The translated cloud vertex and fragment shaders were also compiled and linked in a headless Chromium WebGL2 context, and an `R8I` texture upload plus a row-packed integer fetch were exercised there; the client itself has not been booted from this repository yet.
 
@@ -183,7 +179,7 @@ An example pack that uses every kind of option is in `VBV/examples/packs/respack
 
 ## Server-side mods
 
-The [`ServerSideMod/`](ServerSideMod/) folder holds **server-side Fabric 26.2 mods**. They run on a Fabric 26.2 server and need no client mod.
+The [`ServerSideMod/`](ServerSideMod/) folder holds **server-side Fabric 26.4.1 mods**. They run on a Fabric 26.4.1 server and need no client mod.
 
 - **Required mods (`vbv-required-mods-1.0.0.jar`)**: reads the mods list a VBV client sends on joining, checks it against `config/vbv-required-mods.json` and asks the client to install anything missing. It also provides `vbvclient:mod_data` for imported client mods. See [`ServerSideMod/README.md`](ServerSideMod/README.md).
 - **Dungeon dimension**: part of the same jar. `/dungeon` opens a difficulty menu for four connected room-and-hallway dungeons in the custom `vbv_required_mods:dungeon` dimension: **Coal Caverns** (normal CoalCave cave rooms), the **End Citadel** (End City rooms and bridges), the **Hard Dungeon** (the supplied HardDungeon layout rebuilt in the Abyss theme with illagers, Abyss mobs and 10x stats) and **Boss Rush** (all 10 bosses plus 4 Abyss variants in the Abyss arena, 10x stats). The dungeon is one run of rooms joined by 3-block hallways, not floors; before entry every mob in the player's lane is killed. Kill all ordinary mobs, then the final boss, and step on the gold exit pad to return to spawn. There is no shop floor inside the dungeon: `/dungeon shop` opens the token shop anywhere (for example at server spawn) once you clear a dungeon, with stock improving every clear and God Apples at 10+ clears. Dungeon blocks cannot be broken, players can place and break only their own blocks, keep inventory is active only inside the dungeon, a dungeon death ends the run and respawns you normally, dropped items and old mobs are cleaned up per lane, and optional LuckPerms chat titles unlock by clearing difficulties (True Demon for all four). See [`ServerSideMod/README.md`](ServerSideMod/README.md#dungeon-dimension).
@@ -331,7 +327,7 @@ proportion at any window size or GUI scale (a lower GUI scale just makes the tex
   (once per launch). The bottom-left corner shows how long the resource reload took.
 - The top-right corner has a **notification bell**. It is only part of the main menu: the first time
   the menu appears it asks the public GitHub Releases API for
-  `melonman106/Eagler-26.2-Client`, and when a newer release exists the bell shows an unread badge.
+  `melonman106/Eagler-26.4.1-Client`, and when a newer release exists the bell shows an unread badge.
   Clicking the bell opens the notification list (client updates, saved screenshots and Modrinth
   updates); an announcement that was already shown is remembered, so it is not repeated every
   launch. Each row has a small **X** on its right edge that dismisses that notification. Hovering the
@@ -532,15 +528,15 @@ copied again. A pack that replaces the shield's item definition (`items/shield.j
 Outlines does for its glowing overlay) also gets the game's own 180 degree shield rotation put back on
 every special shield model, because without it the shield faces the player instead of the world.
 
-- **ShieldFixes** is a native port of the 26.2 Fabric mod. It syncs remote players' shield use and
+- **ShieldFixes** is a native port of the 26.4.1 Fabric mod. It syncs remote players' shield use and
 arm poses, adds the missing block and break sounds for remote shields, and handles shield break-sound
 attribution and explosion block sounds. Its **Factor delay** switch is in its config page.
-- **ShieldStatus** is a native port of the 26.2 Fabric mod. It colours player shields by status
+- **ShieldStatus** is a native port of the 26.4.1 Fabric mod. It colours player shields by status
 (enabled, disabled, rising and using) with optional colour interpolation and grayscale textures, and
 lets the player choose which players are shown. The original mod's custom cropped banner textures are
 not shipped; the shield colours are still drawn with the vanilla shield model, and each colour cycles
 through a fixed palette in the config page.
-- **Status Effect Timer** is a native port of the 26.2 Fabric mod. It draws the remaining duration,
+- **Status Effect Timer** is a native port of the 26.4.1 Fabric mod. It draws the remaining duration,
 timer text and amplifier on the HUD effects. While it is enabled it takes precedence over the built-in
 Potion HUD so the two rows do not overlap; turning it off brings the Potion HUD back when that is on.
 All three mods have config pages for their options and per-instance on/off switches in the pre-game
@@ -561,7 +557,7 @@ Core components include:
 
 The API handles mod registration and connects the client initialization process with the native VBV system.
 
-This implementation is designed for the Eaglercraft 26.2 environment rather than relying on an incompatible upstream implementation.
+This implementation is designed for the Eaglercraft 26.4.1 environment rather than relying on an incompatible upstream implementation.
 
 ---
 
@@ -639,7 +635,7 @@ The repository has three client build workflows:
 
 | Workflow | Purpose |
 |---|---|
-| `02 - Compile HTML (Eaglercraft 26.2 VBV + Herz)` | Builds the native VBV + Herz browser client, then boots it headlessly |
+| `02 - Compile HTML (Eaglercraft 26.4.1 VBV + Herz)` | Builds the native VBV + Herz browser client, then boots it headlessly |
 | `compile 26.4.1 fast` | Builds the Eaglercraft 26.4.1 client from the 26.4-SRC patcher source with the VBV mods, launcher and resource packs |
 | `03 - Compile Signed Web Bundle (.swbn)` | Packages the browser build from workflow 02 as a signed Chrome Isolated Web App |
 
@@ -656,7 +652,7 @@ split web build to GitHub Pages. You can also start it by hand; see
 ### Step 1: Compile the Client
 
 1. Open the repository's **Actions** tab.
-2. Select `02 - Compile HTML (Eaglercraft 26.2 VBV + Herz)`.
+2. Select `02 - Compile HTML (Eaglercraft 26.4.1 VBV + Herz)`.
 3. Select **Run workflow**.
 4. Type the **Client version** the build should report (for example `2.5.0`; default `2.0.0`).
    It is stamped into `VBVClient.VERSION`, shown on the world-loading screens, in the Mods list
@@ -667,7 +663,7 @@ split web build to GitHub Pages. You can also start it by hand; see
 The workflow performs the following operations:
 
 1. Checks out the VBV project.
-2. Retrieves the pinned Eaglercraft 26.2 u2 workspace.
+2. Retrieves the pinned Eaglercraft 26.4.1 u2 workspace.
 3. Sets up Java 25 and Node.js 24.
 4. Restores and verifies the resource overlay.
 5. Installs image-processing dependencies.
@@ -682,11 +678,11 @@ The workflow performs the following operations:
 ### Step 2: Retrieve the Standalone HTML
 
 When workflow 02 finishes, open its run page and download the
-`Eaglercraft-26.2-VBV-Herz-Single-HTML-<run id>` artifact. The standalone client
+`Eaglercraft-26.4.1-VBV-Herz-Single-HTML-<run id>` artifact. The standalone client
 inside it is:
 
 ```text
-eaglercraft-26.2-vbv-herz.html
+eaglercraft-26.4.1-vbv-herz.html
 ```
 
 ### Step 3: Compile the Signed Web Bundle
@@ -696,11 +692,11 @@ successful workflow 02 run. It starts automatically when 02 completes; to packag
 older build, run it manually and optionally pass that build's run ID. It produces:
 
 ```text
-eaglercraft-26.2-vbv-herz.swbn
-eaglercraft-26.2-vbv-herz-swbn.txt
+eaglercraft-26.4.1-vbv-herz.swbn
+eaglercraft-26.4.1-vbv-herz-swbn.txt
 ```
 
-Download `Eaglercraft-26.2-VBV-Herz-SWB-<run id>` and install the `.swbn` from
+Download `Eaglercraft-26.4.1-VBV-Herz-SWB-<run id>` and install the `.swbn` from
 `chrome://web-app-internals` (with the Isolated Web App developer mode flag enabled)
 using **Install IWA from Signed Web Bundle**. The bundle contains its own web app
 manifest at `/.well-known/manifest.webmanifest` plus 192, 512 and maskable 512 icons
@@ -731,7 +727,7 @@ The `compile 26.4.1 fast` workflow is the only Eaglercraft 26.4.1 build workflow
 builds the client from source made by the 26.4.1 patcher
 ([melonman106/26.4-SRC](https://github.com/melonman106/26.4-SRC), pinned in the
 workflow). Start it from the **Actions** tab. It checks out the patcher at the pinned
-commit, runs `VBV/tools/build-26.4-src.sh` to port the 26.2 source patches and create
+commit, runs `VBV/tools/build-26.4-src.sh` to port the 26.4.1 source patches and create
 the 26.4.1 source project, applies the 26.4 web overlay, and then injects the VBV
 client with `VBV/patch/apply_vbv_patch_26_4.py`: the VBV sources from `VBV/src-26.4`,
 the VBV resources, mod icons and panorama, the embedded `ModsPack` resource packs, the
@@ -806,16 +802,16 @@ The attack cooldown also matches the server version: on servers older than 1.9,
 hits stay at full strength, no cooldown indicator is drawn and no sweep attack is
 predicted.
 
-The 26.2 VBV workflow (`02`) is unchanged: the 26.2 sources in `VBV/src` and the 26.2
+The 26.4.1 VBV workflow (`02`) is unchanged: the 26.4.1 sources in `VBV/src` and the 26.4.1
 runner `VBV/patch/apply_vbv_patch.py` still feed that workflow, and the 26.4.1 client
 uses its own sources in `VBV/src-26.4`. The VBV hotkeys work on 26.4.1: the saved
 GLFW key codes are converted to the SDL scancodes that 26.4.1 keyboard events and
 native key mappings use.
 
-A few mods that depend on the old 26.2 renderer are limited on 26.4.1: OptiFine shader
+A few mods that depend on the old 26.4.1 renderer are limited on 26.4.1: OptiFine shader
 packs report that they cannot read the new terrain format yet, the Punchy hand
 animation does not draw, and the Mouse Tweaks quick-move and drag-evenly toggles are
-not wired to the new slot widgets. The 26.2 cloud-rendering and command-encoder
+not wired to the new slot widgets. The 26.4.1 cloud-rendering and command-encoder
 repairs are skipped because the 26.4.1 WebGL2 backend already covers them. The other
 VBV features are injected on 26.4.1.
 
@@ -870,7 +866,7 @@ fallback has no server classes), so the server worker is on by default. Its WebA
 a moment *after* the game has booted, so it does not slow down start-up or raise the peak memory while
 loading. Mesh workers speed up chunk meshing but cost extra memory, so they stay opt-in.
 
-With `?singlethread`, or in the lean build (`eaglercraft-26.2-vbv-herz-lean.html`, which has the server and
+With `?singlethread`, or in the lean build (`eaglercraft-26.4.1-vbv-herz-lean.html`, which has the server and
 mesh payloads removed), creating a singleplayer world shows a "Singleplayer cannot start in this page"
 screen instead of waiting forever on "Starting integrated server". Use the normal single HTML for
 singleplayer; use the lean build only for joining servers on very low-memory devices.
@@ -904,7 +900,7 @@ Artifacts are retained for 14 days.
 | FFmpeg | Image asset normalization |
 | GitHub Actions | Automated builds |
 
-The project uses a pinned Eaglercraft 26.2 u2 workspace commit:
+The project uses a pinned Eaglercraft 26.4.1 u2 workspace commit:
 
 ```text
 f0dafd1e3c1fb39006735ffc0bc6fd879fa98de3
@@ -919,7 +915,7 @@ Build caching is enabled where supported, and Java compilation is kept separate 
 ## Repository Structure
 
 ```text
-Eagler-26.2-Client/
+Eagler-26.4.1-Client/
 │
 ├── .github/workflows/        02 compile, 03 signed web bundle (.swbn), 06 deploy Friends, 07 plain-JVM checks, 08 server mod, compile 26.4.1 fast, publish to pages
 │
@@ -932,7 +928,7 @@ Eagler-26.2-Client/
 │   ├── panorama/             menu panorama videos
 │   └── LoadingScreen/        loading-screen art
 │
-├── ServerSideMod/            server-side Fabric 26.2 mod (required mods + dungeon dimension)
+├── ServerSideMod/            server-side Fabric 26.4.1 mod (required mods + dungeon dimension)
 ├── cloudflare/vbv-friends/   Friends and voice-chat Worker (D1, Realtime) and its tests
 ├── docs/                     importable-mods.md, punchy.md, respackopts.md, shader-packs.md, sodium-voxy-reference.md
 ├── ModsPack/                 resource packs imported during compilation
@@ -948,7 +944,7 @@ Eagler-26.2-Client/
 - `VBV/patch/` — Build injection scripts and browser-side storage integration.
 - `VBV/test/` — Plain-JVM checks for the parts that use no game classes.
 - `VBV/panorama/` — Optional panorama assets.
-- `ServerSideMod/` — Server-side Fabric 26.2 mod: required-mods check and the `/dungeon` dimension with token rewards.
+- `ServerSideMod/` — Server-side Fabric 26.4.1 mod: required-mods check and the `/dungeon` dimension with token rewards.
 - `cloudflare/vbv-friends/` — The Friends / voice Cloudflare Worker.
 - `docs/` — Longer write-ups for importable mods, Punchy packs, resource pack options, the (unfinished) shader pack work and how Sodium and Voxy are built.
 - `ModsPack/` — Resource-pack client modifications imported during compilation.
@@ -958,7 +954,7 @@ Eagler-26.2-Client/
 
 ## Project Goals
 
-The long-term goal is to expand Eaglercraft 26.2 into a more complete modded browser Minecraft experience.
+The long-term goal is to expand Eaglercraft 26.4.1 into a more complete modded browser Minecraft experience.
 
 Planned development areas include:
 
